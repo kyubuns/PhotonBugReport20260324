@@ -27,6 +27,7 @@ public class Test : MonoBehaviour
     }
 }
 
+// Only Output Log
 public class ConnectCallback : IConnectionCallbacks
 {
     private readonly Text _text;
@@ -36,33 +37,10 @@ public class ConnectCallback : IConnectionCallbacks
         _text = text;
     }
 
-    public void OnConnected()
-    {
-        _text.text = "Connected\n" + _text.text;
-    }
-
-    public void OnConnectedToMaster()
-    {
-        _text.text = "ConnectedToMaster\n" + _text.text;
-    }
-
-    public void OnDisconnected(DisconnectCause cause)
-    {
-        _text.text = "Disconnected: " + cause + "\n" + _text.text;
-    }
-
-    public void OnRegionListReceived(RegionHandler regionHandler)
-    {
-        _text.text = "RegionListReceived\n" + _text.text;
-    }
-
-    public void OnCustomAuthenticationResponse(Dictionary<string, object> data)
-    {
-        _text.text = "CustomAuthenticationResponse\n" + _text.text;
-    }
-
-    public void OnCustomAuthenticationFailed(string debugMessage)
-    {
-        _text.text = "CustomAuthenticationFailed: " + debugMessage + "\n" + _text.text;
-    }
+    public void OnConnected() => _text.text = "Connected\n" + _text.text;
+    public void OnConnectedToMaster() => _text.text = "ConnectedToMaster\n" + _text.text;
+    public void OnDisconnected(DisconnectCause cause) => _text.text = "Disconnected: " + cause + "\n" + _text.text;
+    public void OnRegionListReceived(RegionHandler regionHandler) => _text.text = "RegionListReceived\n" + _text.text;
+    public void OnCustomAuthenticationResponse(Dictionary<string, object> data) => _text.text = "CustomAuthenticationResponse\n" + _text.text;
+    public void OnCustomAuthenticationFailed(string debugMessage) => _text.text = "CustomAuthenticationFailed: " + debugMessage + "\n" + _text.text;
 }
