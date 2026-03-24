@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using ExitGames.Client.Photon;
 using Photon.Realtime;
 using UnityEngine;
 using UnityEngine.UI;
@@ -19,6 +20,20 @@ public class Test : MonoBehaviour
         {
             AppIdRealtime = Important.ApplicationId
         });
+
+        // ↓ If I comment out this line, it stops crashing.
+        // Application.quitting += StopAllThreads;
+    }
+
+    private void StopAllThreads()
+    {
+        if (_loadBalancingClient != null && _loadBalancingClient.IsConnected)
+        {
+            _loadBalancingClient.Disconnect();
+            _loadBalancingClient.LoadBalancingPeer.StopThread();
+            _loadBalancingClient.LoadBalancingPeer.IsSimulationEnabled = false;
+        }
+        SupportClass.StopAllBackgroundCalls();
     }
 
     public void Update()
